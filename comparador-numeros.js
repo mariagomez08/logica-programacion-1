@@ -26,7 +26,16 @@ function mostrarFicha(lista) {
 }
 
 botonCalcular.addEventListener("click", () => {
-    if (entrada1.value !== "" && entrada2.value !== "" && entrada3.value !== "") {
+    if (entrada1.value == "" && entrada2.value == "" && entrada3.value == "") {
+
+        const mensaje = `Ingresa 3 numeros!`
+        inputVacio.textContent = mensaje
+
+    } else if (entrada1.value === entrada2.value && entrada2.value === entrada3.value) {
+        const mensaje = `Los 3 numeros son iguales!`
+        inputVacio.textContent = mensaje
+
+    } else {
         let num1 = obtenerNumero(entrada1);
         let num2 = obtenerNumero(entrada2);
         let num3 = obtenerNumero(entrada3);
@@ -36,9 +45,6 @@ botonCalcular.addEventListener("click", () => {
         let listaOrdenada = ordenarLista(array);
         mostrarFicha(listaOrdenada)
         inputVacio.textContent = ""
-    }else{
-        const mensaje = `Ingresa 3 numeros!`
-        inputVacio.textContent = mensaje
     }
 
 
