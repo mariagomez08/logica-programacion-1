@@ -1,29 +1,47 @@
-/*Crear un programa en Javascript que realice lo siguiente:
-Debe solicitar al usuario 3 números por prompt y guardarlos en sus respectivas variables.
-Debe analizar los números, identificar cual es el número mayor, el número del centro y el número menor.
-Debe imprimir los números por consola o por el DOM ordenados de mayor a menor, y de menor a mayor.
-Debe ser capaz de identificar si los números son iguales e imprimir un mensaje por consola o por el DOM diciendo que los números son iguales.
-Prueba tu programa con las siguientes entradas para asegurarte que funcione correctamente:
-Entradas: 
-4, 4, 2.
-Salida:
-4, 4, 2.
-2, 4, 4.
-Entradas: 
-4, 2, 4.
-Salida:
-4, 4, 2.
-2, 4, 4.
-Entradas: 
-2, 4, 4.
-Salida:
-4, 4, 2.
-2, 4, 4.
-Pruébalo con las combinaciones de números que se te ocurran.
-Al final de tu práctica, tienes que subir el ejercicio a tu repositorio de GitHub.
-Colócalo en un repositorio llamado “logica-programacion-1”
-*/
 
-function pedirNumero(){
-    return 
+const obtener = id => document.getElementById(id);
+
+const botonCalcular = obtener("btnCalcular")
+const entrada1 = obtener("input1")
+const entrada2 = obtener("input2")
+const entrada3 = obtener("input3")
+const inputVacio = obtener("input-vacio")
+const numeroMenor = obtener("numMenor")
+const numeroMedio = obtener("numMedio")
+const numeroMayor = obtener("numMayor")
+
+function obtenerNumero(input) {
+    const numero = input.value;
+    return parseInt(numero); //convertir numero
 }
+
+function ordenarLista(listaNumeros) {
+    return listaNumeros.sort((a, b) => a - b);
+}
+
+function mostrarFicha(lista) {
+    numeroMenor.textContent = lista[0]
+    numeroMedio.textContent = lista[1]
+    numeroMayor.textContent = lista[2]
+}
+
+botonCalcular.addEventListener("click", () => {
+    if (entrada1.value !== "" && entrada2.value !== "" && entrada3.value !== "") {
+        let num1 = obtenerNumero(entrada1);
+        let num2 = obtenerNumero(entrada2);
+        let num3 = obtenerNumero(entrada3);
+
+        let array = [num1, num2, num3]
+
+        let listaOrdenada = ordenarLista(array);
+        mostrarFicha(listaOrdenada)
+        inputVacio.textContent = ""
+    }else{
+        const mensaje = `Ingresa 3 numeros!`
+        inputVacio.textContent = mensaje
+    }
+
+
+})
+
+

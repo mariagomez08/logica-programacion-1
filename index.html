@@ -1,26 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Comparador de numeros</title>
+    <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
-    <div id ="app">
-        <h2>Bienvenido al comparador de numeros</h2>
-        <p>Por favor ingresa los numeros:</p>
+    <div id="app">
+        <div id="comparador">
+            <h2>Bienvenido al comparador de numeros</h2>
+            <p>Por favor ingresa los numeros:</p>
+            <div class="dato">
+                <label for="input1">Primer Numero:</label>
+                <input type="number" id="input1" placeholder="Escribe el primer numero" /><br />
 
-        <label for="input1">Primer Numero:</label>
-        <input type="number" id="input1" name="number1" placeholder="Escribe el primer numero">
+                <label for="input2">Segundo Numero:</label>
+                <input type="number" id="input2" placeholder="Escribe el segundo numero" /><br />
 
-        <label for="input2">Segundo Numero:</label>
-        <input type="number" id="input2" name="number1" placeholder="Escribe el segundo numero">
+                <label for="input3">Tercer Numero:</label>
+                <input type="number" id="input3" placeholder="Escribe el tercer numero" /><br />
+            </div>
 
-        <label for="input3">Tercer Numero:</label>
-        <input type="number" id="input3" name="number1" placeholder="Escribe el tercer numero">
+            <br />
+        </div>
+        <div id="contenedorResultados">
+            <h3>Resultados:</h3>
+            <p>Menor: <span id="numMenor"></span></p>
+            <p>Medio: <span id="numMedio"></span></p>
+            <p>Mayor: <span id="numMayor"></span></p>
+        </div>
+    </div>
+
+    <div>
+            <button id="btnCalcular">Calcular</button>
+            <p id="input-vacio"></p>
 
     </div>
 
     <script src="comparador-numeros.js"></script>
 </body>
+
 </html>

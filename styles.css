@@ -1,0 +1,23 @@
+body {
+  font-family: "Lucida Console", "Courier New", monospace;
+  padding: 5%;
+  background: #7c7dc4c2;
+}
+
+button {
+  padding: 8px 8px;
+  border: none;
+  border-radius: 6px;
+  background: #6366f1;
+  color: white;
+  cursor: pointer;
+  font-family: "Lucida Console", "Courier New", monospace;
+  font-weight: 900;
+}
+
+.dato input {
+  padding: 5px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background: #d2d2db77;
+}
